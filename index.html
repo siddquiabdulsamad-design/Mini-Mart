@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mini Mart – Your Online Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f3fb;--card:#fff;--ink:#17123a;--mut:#65608a;--br:#4a2fbd;--ac:#c6f432;--onbr:#fff;--line:#e2dff2;--red:#e5384f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0d24;--card:#1a1737;--ink:#ecebfa;--mut:#9d99c4;--br:#8f78ff;--onbr:#0f0d24;--line:#2b2756}}
+:root[data-theme="dark"]{--bg:#0f0d24;--card:#1a1737;--ink:#ecebfa;--mut:#9d99c4;--br:#8f78ff;--onbr:#0f0d24;--line:#2b2756}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Sora,system-ui,sans-serif;max-width:720px;margin:0 auto;padding-bottom:40px}
+button{font-family:inherit;cursor:pointer}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;padding:12px 16px 6px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:26px;font-weight:800;letter-spacing:-1px;color:var(--br)}
+.logo small{display:block;font-size:11px;font-weight:400;letter-spacing:0;color:var(--mut);margin-top:-3px}
+.ic{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;width:46px;height:46px;font-size:20px;color:var(--ink)}
+.ic b{position:absolute;top:-6px;right:-6px;background:var(--ac);color:#17123a;font-size:11px;min-width:20px;height:20px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.srch{display:flex;gap:8px;margin-top:10px}
+.srch input,.srch select{padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:13px}
+.srch input{flex:1;min-width:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:99px;font-size:13px}
+.chip.on{background:var(--br);color:var(--onbr);border-color:var(--br)}
+.ship{margin:6px 16px 0;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-size:12px}
+.pg{height:6px;background:var(--line);border-radius:3px;margin-top:7px;overflow:hidden}
+.pg i{display:block;height:100%;background:var(--br);border-radius:3px;transition:width .3s}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px 16px}
+.p{position:relative;background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.pic{position:relative;font-size:56px;text-align:center;padding:22px 0;cursor:pointer}
+.off{position:absolute;left:8px;top:8px;background:var(--ac);color:#17123a;font-size:11px;font-weight:600;padding:3px 8px;border-radius:8px}
+.hrt{position:absolute;right:8px;top:6px;background:none;border:0;font-size:20px;color:var(--mut)}
+.hrt.on{color:var(--red)}
+.pb{padding:10px 12px 12px;display:flex;flex-direction:column;flex:1}
+.pb h3{margin:0;font-size:14px;font-weight:600}
+.pb small{color:var(--mut);font-size:12px}
+.pr{font-weight:800;margin:6px 0 10px}
+.pr s{color:var(--mut);font-weight:400;font-size:12px;margin-left:6px}
+.add{margin-top:auto;border:0;background:var(--br);color:var(--onbr);padding:10px;border-radius:11px;font-weight:600;font-size:13px}
+#sh{position:fixed;inset:0;background:rgba(10,8,30,.55);display:none;z-index:20}
+#sh.o{display:block}
+.pn{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:720px;max-height:88%;overflow:auto;background:var(--card);border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.pn h2{margin:0 0 8px;font-size:19px}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row .e{font-size:30px}.row .t{flex:1;font-size:14px}.row .t small{display:block;color:var(--mut)}
+.q{display:flex;align-items:center;gap:8px}
+.q button{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px}
+.ln{display:flex;justify-content:space-between;font-size:14px;padding:4px 0;color:var(--mut)}
+.ln.g{font-weight:800;color:var(--ink);font-size:18px;padding:10px 0}
+.f{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;margin-top:8px}
+.f.bad{border-color:var(--red)}
+.cp{display:flex;gap:8px;margin:10px 0}.cp .f{margin:0}
+.cp button{border:0;background:var(--ink);color:var(--bg);border-radius:11px;padding:0 16px;font-weight:600}
+.pay{display:flex;gap:8px;margin-top:10px}
+.pay label{flex:1;border:1px solid var(--line);border-radius:11px;padding:11px;font-size:13px;text-align:center}
+.pay input{display:none}.pay input:checked+span{font-weight:800;color:var(--br)}
+.wa{width:100%;margin-top:14px;background:#1faa59;color:#fff;border:0;border-radius:13px;padding:15px;font-weight:600;font-size:15px}
+.gh{width:100%;margin-top:8px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:13px;padding:13px}
+.big{font-size:90px;text-align:center;padding:14px 0}
+.mt{color:var(--mut);font-size:14px;line-height:1.6}
+.emp{text-align:center;color:var(--mut);padding:30px 0}
+#ts{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;font-size:13px;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s;width:max-content;max-width:calc(100% - 32px);text-align:center}
+#ts.s{opacity:1}
+</style>
+</head>
+<body>
+<header>
+<div class="top"><div class="logo">Mini Mart<small>Your neighborhood store, online</small></div><button class="ic" data-a="cart" aria-label="Open cart">🛒<b id="cn">0</b></button></div>
+<div class="srch"><input type="search" id="q" placeholder="Search products"><select id="so"><option value="0">Sort</option><option value="1">Price: low to high</option><option value="2">Price: high to low</option><option value="3">Biggest discount</option></select></div>
+<div class="chips" id="ch"></div>
+</header>
+<div class="ship" id="sp"></div>
+<div class="grid" id="gr"></div>
+<div id="sh"><div class="pn" id="pn"></div></div>
+<div id="ts"></div>
+<script>
+// Put your WhatsApp number here (with country code, no + sign)
+var PHONE="919999999999",STORE="Mini Mart",FREE=999,FEE=49,CODE="MINI10",PCT=10;
+var P=[
+{id:1,n:"Cotton T-shirt",c:"Clothes",p:399,m:699,e:"👕",d:"Soft cotton for everyday wear. Sizes: M, L, XL."},
+{id:2,n:"Denim Jeans",c:"Clothes",p:899,m:1499,e:"👖",d:"Slim fit, stretchable denim. Sizes: 30 to 36."},
+{id:3,n:"Hoodie",c:"Clothes",p:749,m:1299,e:"🧥",d:"Warm fleece hoodie for the cold season."},
+{id:4,n:"Sneakers",c:"Shoes",p:1299,m:1999,e:"👟",d:"Light and comfortable for daily walks."},
+{id:5,n:"Slippers",c:"Shoes",p:249,m:399,e:"🩴",d:"Soft sole, good for home and outdoors."},
+{id:6,n:"Formal Shoes",c:"Shoes",p:1499,m:2499,e:"👞",d:"Polished look for office and functions."},
+{id:7,n:"Earphones",c:"Gadgets",p:599,m:999,e:"🎧",d:"Deep bass with mic. 1 year warranty."},
+{id:8,n:"Smart Watch",c:"Gadgets",p:1799,m:2999,e:"⌚",d:"Tracks steps and heart rate, shows notifications."},
+{id:9,n:"Power Bank",c:"Gadgets",p:849,m:1399,e:"🔋",d:"10000 mAh with fast charging."},
+{id:10,n:"School Bag",c:"Bags",p:749,m:1199,e:"🎒",d:"Roomy compartments and strong zips."},
+{id:11,n:"Hand Bag",c:"Bags",p:999,m:1599,e:"👜",d:"Stylish and light for daily use."},
+{id:12,n:"Sunglasses",c:"Fashion",p:349,m:799,e:"🕶️",d:"UV protection with a light frame."}
+];
+var cart={},wish={},cat="All",cp=false,pay="COD";
+var $=function(i){return document.getElementById(i)};
+try{cart=JSON.parse(localStorage.getItem("mm_c")||"{}");wish=JSON.parse(localStorage.getItem("mm_w")||"{}")}catch(e){}
+function sv(){try{localStorage.setItem("mm_c",JSON.stringify(cart));localStorage.setItem("mm_w",JSON.stringify(wish))}catch(e){}}
+function rs(n){return "₹"+Math.round(n).toLocaleString("en-IN")}
+function by(i){return P.filter(function(x){return x.id==i})[0]}
+function pct(x){return Math.round((x.m-x.p)*100/x.m)}
+function toast(t){var e=$("ts");e.textContent=t;e.className="s";clearTimeout(toast.t);toast.t=setTimeout(function(){e.className=""},1600)}
+function calc(){var n=0,s=0;for(var k in cart){n+=cart[k];s+=cart[k]*by(k).p}
+var d=cp?s*PCT/100:0,f=s&&s-d<FREE?FEE:0;return{n:n,s:s,d:d,f:f,t:s-d+f}}
+function chips(){var cs=["All","Saved"].concat(P.map(function(x){return x.c}).filter(function(v,i,a){return a.indexOf(v)==i}));
+$("ch").innerHTML=cs.map(function(c){return '<button class="chip'+(c==cat?' on':'')+'" data-c="'+c+'">'+(c=="Saved"?"♥ Saved":c)+'</button>'}).join("")}
+function grid(){var s=$("q").value.toLowerCase(),o=$("so").value;
+var l=P.filter(function(x){return (cat=="All"||(cat=="Saved"?wish[x.id]:x.c==cat))&&x.n.toLowerCase().indexOf(s)>-1});
+if(o==1)l.sort(function(a,b){return a.p-b.p});if(o==2)l.sort(function(a,b){return b.p-a.p});if(o==3)l.sort(function(a,b){return pct(b)-pct(a)});
+$("gr").innerHTML=l.length?l.map(function(x){return '<div class="p"><div class="pic" data-v="'+x.id+'"><span class="off">'+pct(x)+'% off</span>'+x.e+'</div><button class="hrt'+(wish[x.id]?' on':'')+'" data-h="'+x.id+'" aria-label="Save item">'+(wish[x.id]?'♥':'♡')+'</button><div class="pb"><h3>'+x.n+'</h3><small>'+x.c+'</small><div class="pr">'+rs(x.p)+'<s>'+rs(x.m)+'</s></div><button class="add" data-a="'+x.id+'">Add to cart</button></div></div>'}).join(""):'<div class="emp" style="grid-column:1/3">'+(cat=="Saved"?'Nothing saved yet. Tap ♡ on a product.':'No products found. Try a different search.')+'</div>'}
+function updateBar(){var c=calc();$("cn").textContent=c.n;
+var left=FREE-(c.s-c.d);
+$("sp").innerHTML=(c.s==0?'🚚 Free delivery on orders above '+rs(FREE):(left>0?'🚚 Add '+rs(left)+' more for free delivery':'🎉 You’ve got free delivery!'))+'<div class="pg"><i style="width:'+Math.min(100,(c.s-c.d)*100/FREE)+'%"></i></div>'}
+function open_(h){$("pn").innerHTML=h;$("sh").className="o"}
+function close_(){$("sh").className=""}
+function view(id){var x=by(id);open_('<div class="big">'+x.e+'</div><h2>'+x.n+'</h2><div class="pr" style="font-size:20px">'+rs(x.p)+'<s>'+rs(x.m)+'</s> <span style="color:var(--br);font-size:13px">'+pct(x)+'% off</span></div><p class="mt">'+x.d+'</p><button class="wa" style="background:var(--br);color:var(--onbr)" data-a="'+x.id+'" data-close="1">Add to cart</button><button class="gh" data-x="1">Close</button>')}
+function cartV(){var c=calc();var keep=$("nm")?{nm:$("nm").value,ph:$("ph").value,ad:$("ad").value}:null;
+if(!c.n){open_('<div class="emp">Your cart is empty. Add something you like.</div><button class="gh" data-x="1">Start shopping</button>');return}
+var h='<h2>Your cart</h2>';
+for(var k in cart){var x=by(k);h+='<div class="row"><div class="e">'+x.e+'</div><div class="t">'+x.n+'<small>'+rs(x.p)+' each</small></div><div class="q"><button data-m="'+k+'" aria-label="Remove one">−</button><b>'+cart[k]+'</b><button data-p="'+k+'" aria-label="Add one">+</button></div></div>'}
+h+='<div class="cp"><input class="f" id="cc" placeholder="Coupon code"><button data-cp="1">Apply</button></div>';
+h+='<div class="ln"><span>Subtotal</span><span>'+rs(c.s)+'</span></div>';
+if(c.d)h+='<div class="ln"><span>Coupon ('+CODE+')</span><span>−'+rs(c.d)+'</span></div>';
+h+='<div class="ln"><span>Delivery</span><span>'+(c.f?rs(c.f):'Free')+'</span></div><div class="ln g"><span>Total</span><span>'+rs(c.t)+'</span></div>';
+h+='<input class="f" id="nm" placeholder="Your name"><input class="f" id="ph" type="tel" inputmode="numeric" placeholder="Mobile number (10 digits)"><input class="f" id="ad" placeholder="Full delivery address">';
+h+='<div class="pay"><label><input type="radio" name="py" value="COD"'+(pay=="COD"?' checked':'')+'><span>Cash on delivery</span></label><label><input type="radio" name="py" value="UPI"'+(pay=="UPI"?' checked':'')+'><span>UPI</span></label></div>';
+h+='<button class="wa" data-w="1">Send order on WhatsApp</button><button class="gh" data-x="1">Keep shopping</button>';
+open_(h);if(keep){$("nm").value=keep.nm;$("ph").value=keep.ph;$("ad").value=keep.ad}}
+function addc(id){cart[id]=(cart[id]||0)+1;sv();updateBar();toast(by(id).n+" added to cart")}
+function redo(){sv();updateBar();if($("sh").className=="o")cartV()}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-c],[data-a],[data-v],[data-h],[data-m],[data-p],[data-x],[data-w],[data-cp]");if(!b)return;var d=b.dataset;
+if(d.c){cat=d.c;chips();grid()}
+else if(d.h){wish[d.h]?delete wish[d.h]:wish[d.h]=1;sv();grid()}
+else if(d.v)view(d.v);
+else if(d.a=="cart")cartV();
+else if(d.a){addc(d.a);if(d.close)close_()}
+else if(d.p){cart[d.p]++;redo()}
+else if(d.m){cart[d.m]--;if(cart[d.m]<1)delete cart[d.m];redo()}
+else if(d.x)close_();
+else if(d.cp){var v=$("cc").value.trim().toUpperCase();if(v==CODE){cp=true;toast(PCT+"% discount applied");cartV()}else toast("That coupon code is not valid")}
+else if(d.w)send()});
+function send(){var nm=$("nm"),ph=$("ph"),ad=$("ad"),ok=true;
+[[nm,nm.value.trim().length>1],[ph,/^[6-9]\d{9}$/.test(ph.value.trim())],[ad,ad.value.trim().length>8]].forEach(function(a){a[0].className="f"+(a[1]?"":" bad");if(!a[1])ok=false});
+if(!ok){toast("Enter your name, a valid mobile number and address");return}
+var py=document.querySelector("input[name=py]:checked").value;pay=py;var c=calc();
+var m="Hello "+STORE+"! Here is my order:\n";for(var k in cart){var x=by(k);m+="• "+x.n+" x "+cart[k]+" = "+rs(x.p*cart[k])+"\n"}
+m+="\nSubtotal: "+rs(c.s)+(c.d?"\nCoupon "+CODE+": −"+rs(c.d):"")+"\nDelivery: "+(c.f?rs(c.f):"Free")+"\nTotal: "+rs(c.t)+"\nPayment: "+(py=="UPI"?"UPI":"Cash on delivery")+"\n\nName: "+nm.value.trim()+"\nMobile: "+ph.value.trim()+"\nAddress: "+ad.value.trim();
+window.open("https://wa.me/"+PHONE+"?text="+encodeURIComponent(m),"_blank")}
+$("sh").onclick=function(e){if(e.target.id=="sh")close_()};
+$("q").oninput=grid;$("so").onchange=grid;
+chips();grid();updateBar();
+</script>
+</body>
+</html>
