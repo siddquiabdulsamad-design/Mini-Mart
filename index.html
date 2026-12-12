@@ -12,7 +12,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 :root[data-theme="dark"]{--bg:#0f0d24;--card:#1a1737;--ink:#ecebfa;--mut:#9d99c4;--br:#8f78ff;--onbr:#0f0d24;--line:#2b2756}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Sora,system-ui,sans-serif;max-width:720px;margin:0 auto;padding-bottom:40px}
+body{margin:0 auto;background:var(--bg);color:var(--ink);font-family:Sora,system-ui,sans-serif;max-width:720px;padding-bottom:40px}
 button{font-family:inherit;cursor:pointer}
 header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;padding:12px 16px 6px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
@@ -49,7 +49,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .pn{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:720px;max-height:88%;overflow:auto;background:var(--card);border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
 .pn h2{margin:0 0 8px;font-size:19px}
 .row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
-.row .e{font-size:30px}.row .t{flex:1;font-size:14px}.row .t small{display:block;color:var(--mut)}
+.row img{width:46px;height:46px;border-radius:10px;object-fit:cover;flex:none;background:var(--bg)}
+.row .e{font-size:30px;width:46px;text-align:center;flex:none}.row .t{flex:1;font-size:14px}.row .t small{display:block;color:var(--mut)}
 .q{display:flex;align-items:center;gap:8px}
 .q button{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px}
 .ln{display:flex;justify-content:space-between;font-size:14px;padding:4px 0;color:var(--mut)}
@@ -84,21 +85,17 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <div id="ts"></div>
 <script>
 // Put your WhatsApp number here (with country code, no + sign)
-var PHONE="03152957363",STORE="Mini Mart",FREE=999,FEE=49,CODE="MINI10",PCT=10;
-// Product photos: upload files named p1.jpg, p2.jpg ... p12.jpg next to index.html
+var PHONE="919999999999",STORE="Mini Mart",FREE=999,FEE=49,CODE="MINI10",PCT=10;
+// Product photos: upload files named p1.jpg to p8.jpg next to index.html
 var P=[
-{id:1,n:"Cotton T-shirt",c:"Clothes",p:399,m:699,e:"👕",d:"Soft cotton for everyday wear. Sizes: M, L, XL."},
-{id:2,n:"Denim Jeans",c:"Clothes",p:899,m:1499,e:"👖",d:"Slim fit, stretchable denim. Sizes: 30 to 36."},
-{id:3,n:"Hoodie",c:"Clothes",p:749,m:1299,e:"🧥",d:"Warm fleece hoodie for the cold season."},
-{id:4,n:"Sneakers",c:"Shoes",p:1299,m:1999,e:"👟",d:"Light and comfortable for daily walks."},
-{id:5,n:"Slippers",c:"Shoes",p:249,m:399,e:"🩴",d:"Soft sole, good for home and outdoors."},
-{id:6,n:"Formal Shoes",c:"Shoes",p:1499,m:2499,e:"👞",d:"Polished look for office and functions."},
-{id:7,n:"Earphones",c:"Gadgets",p:599,m:999,e:"🎧",d:"Deep bass with mic. 1 year warranty."},
-{id:8,n:"Smart Watch",c:"Gadgets",p:1799,m:2999,e:"⌚",d:"Tracks steps and heart rate, shows notifications."},
-{id:9,n:"Power Bank",c:"Gadgets",p:849,m:1399,e:"🔋",d:"10000 mAh with fast charging."},
-{id:10,n:"School Bag",c:"Bags",p:749,m:1199,e:"🎒",d:"Roomy compartments and strong zips."},
-{id:11,n:"Hand Bag",c:"Bags",p:999,m:1599,e:"👜",d:"Stylish and light for daily use."},
-{id:12,n:"Sunglasses",c:"Fashion",p:349,m:799,e:"🕶️",d:"UV protection with a light frame."}
+{id:1,n:"T-shirt",c:"Clothes",p:399,m:699,e:"👕",d:"Soft cotton for everyday wear. Sizes: M, L, XL."},
+{id:2,n:"Jeans",c:"Clothes",p:899,m:1499,e:"👖",d:"Slim fit, stretchable denim. Sizes: 30 to 36."},
+{id:3,n:"White Suit",c:"Clothes",p:1299,m:1999,e:"👗",d:"Stylish white suit for daily & festive wear."},
+{id:4,n:"Watch",c:"Accessories",p:1499,m:2499,e:"⌚",d:"Sleek watch for everyday & formal wear."},
+{id:5,n:"Headphone",c:"Gadgets",p:899,m:1499,e:"🎧",d:"Clear sound with soft ear cushions for music & calls."},
+{id:6,n:"Sandals",c:"Shoes",p:949,m:1499,e:"👡",d:"Comfortable sandals for casual & dressy outings."},
+{id:7,n:"Shoes",c:"Shoes",p:1299,m:1999,e:"👟",d:"Light and comfortable shoes for daily walks."},
+{id:8,n:"Suit",c:"Clothes",p:1399,m:2199,e:"✨",d:"Stylish suit for special & daily outings."}
 ];
 var cart={},wish={},cat="All",cp=false,pay="COD";
 var $=function(i){return document.getElementById(i)};
@@ -126,7 +123,7 @@ function view(id){var x=by(id);open_('<div class="big">'+pic(x)+'</div><h2>'+x.n
 function cartV(){var c=calc();var keep=$("nm")?{nm:$("nm").value,ph:$("ph").value,ad:$("ad").value}:null;
 if(!c.n){open_('<div class="emp">Your cart is empty. Add something you like.</div><button class="gh" data-x="1">Start shopping</button>');return}
 var h='<h2>Your cart</h2>';
-for(var k in cart){var x=by(k);h+='<div class="row"><div class="e">'+x.e+'</div><div class="t">'+x.n+'<small>'+rs(x.p)+' each</small></div><div class="q"><button data-m="'+k+'" aria-label="Remove one">−</button><b>'+cart[k]+'</b><button data-p="'+k+'" aria-label="Add one">+</button></div></div>'}
+for(var k in cart){var x=by(k);h+='<div class="row"><img src="p'+x.id+'.jpg" alt="'+x.n+'" onerror="this.outerHTML=\'<span class=e>'+x.e+'</span>\'"><div class="t">'+x.n+'<small>'+rs(x.p)+' each</small></div><div class="q"><button data-m="'+k+'" aria-label="Remove one">−</button><b>'+cart[k]+'</b><button data-p="'+k+'" aria-label="Add one">+</button></div></div>'}
 h+='<div class="cp"><input class="f" id="cc" placeholder="Coupon code"><button data-cp="1">Apply</button></div>';
 h+='<div class="ln"><span>Subtotal</span><span>'+rs(c.s)+'</span></div>';
 if(c.d)h+='<div class="ln"><span>Coupon ('+CODE+')</span><span>−'+rs(c.d)+'</span></div>';
