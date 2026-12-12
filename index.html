@@ -32,9 +32,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .pg i{display:block;height:100%;background:var(--br);border-radius:3px;transition:width .3s}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px 16px}
 .p{position:relative;background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
-.pic{position:relative;font-size:56px;text-align:center;padding:22px 0;cursor:pointer}
+.pic{position:relative;cursor:pointer;background:var(--bg)}
+.pic img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.em{display:block;font-size:56px;text-align:center;padding:22px 0}
 .off{position:absolute;left:8px;top:8px;background:var(--ac);color:#17123a;font-size:11px;font-weight:600;padding:3px 8px;border-radius:8px}
-.hrt{position:absolute;right:8px;top:6px;background:none;border:0;font-size:20px;color:var(--mut)}
+.hrt{position:absolute;right:8px;top:6px;background:var(--card);border:0;border-radius:50%;width:30px;height:30px;font-size:18px;color:var(--mut)}
 .hrt.on{color:var(--red)}
 .pb{padding:10px 12px 12px;display:flex;flex-direction:column;flex:1}
 .pb h3{margin:0;font-size:14px;font-weight:600}
@@ -61,7 +63,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .pay input{display:none}.pay input:checked+span{font-weight:800;color:var(--br)}
 .wa{width:100%;margin-top:14px;background:#1faa59;color:#fff;border:0;border-radius:13px;padding:15px;font-weight:600;font-size:15px}
 .gh{width:100%;margin-top:8px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:13px;padding:13px}
-.big{font-size:90px;text-align:center;padding:14px 0}
+.big{margin-bottom:12px;border-radius:14px;overflow:hidden;background:var(--bg)}
+.big img{display:block;width:100%;max-height:300px;object-fit:cover}
+.big .em{font-size:90px;padding:14px 0}
 .mt{color:var(--mut);font-size:14px;line-height:1.6}
 .emp{text-align:center;color:var(--mut);padding:30px 0}
 #ts{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;font-size:13px;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s;width:max-content;max-width:calc(100% - 32px);text-align:center}
@@ -80,7 +84,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <div id="ts"></div>
 <script>
 // Put your WhatsApp number here (with country code, no + sign)
-var PHONE="919999999999",STORE="Mini Mart",FREE=999,FEE=49,CODE="MINI10",PCT=10;
+var PHONE="03152957363",STORE="Mini Mart",FREE=999,FEE=49,CODE="MINI10",PCT=10;
+// Product photos: upload files named p1.jpg, p2.jpg ... p12.jpg next to index.html
 var P=[
 {id:1,n:"Cotton T-shirt",c:"Clothes",p:399,m:699,e:"👕",d:"Soft cotton for everyday wear. Sizes: M, L, XL."},
 {id:2,n:"Denim Jeans",c:"Clothes",p:899,m:1499,e:"👖",d:"Slim fit, stretchable denim. Sizes: 30 to 36."},
@@ -102,6 +107,7 @@ function sv(){try{localStorage.setItem("mm_c",JSON.stringify(cart));localStorage
 function rs(n){return "₹"+Math.round(n).toLocaleString("en-IN")}
 function by(i){return P.filter(function(x){return x.id==i})[0]}
 function pct(x){return Math.round((x.m-x.p)*100/x.m)}
+function pic(x){return '<img src="p'+x.id+'.jpg" alt="'+x.n+'" loading="lazy" onerror="this.outerHTML=\'<span class=em>'+x.e+'</span>\'">'}
 function toast(t){var e=$("ts");e.textContent=t;e.className="s";clearTimeout(toast.t);toast.t=setTimeout(function(){e.className=""},1600)}
 function calc(){var n=0,s=0;for(var k in cart){n+=cart[k];s+=cart[k]*by(k).p}
 var d=cp?s*PCT/100:0,f=s&&s-d<FREE?FEE:0;return{n:n,s:s,d:d,f:f,t:s-d+f}}
@@ -110,13 +116,13 @@ $("ch").innerHTML=cs.map(function(c){return '<button class="chip'+(c==cat?' on':
 function grid(){var s=$("q").value.toLowerCase(),o=$("so").value;
 var l=P.filter(function(x){return (cat=="All"||(cat=="Saved"?wish[x.id]:x.c==cat))&&x.n.toLowerCase().indexOf(s)>-1});
 if(o==1)l.sort(function(a,b){return a.p-b.p});if(o==2)l.sort(function(a,b){return b.p-a.p});if(o==3)l.sort(function(a,b){return pct(b)-pct(a)});
-$("gr").innerHTML=l.length?l.map(function(x){return '<div class="p"><div class="pic" data-v="'+x.id+'"><span class="off">'+pct(x)+'% off</span>'+x.e+'</div><button class="hrt'+(wish[x.id]?' on':'')+'" data-h="'+x.id+'" aria-label="Save item">'+(wish[x.id]?'♥':'♡')+'</button><div class="pb"><h3>'+x.n+'</h3><small>'+x.c+'</small><div class="pr">'+rs(x.p)+'<s>'+rs(x.m)+'</s></div><button class="add" data-a="'+x.id+'">Add to cart</button></div></div>'}).join(""):'<div class="emp" style="grid-column:1/3">'+(cat=="Saved"?'Nothing saved yet. Tap ♡ on a product.':'No products found. Try a different search.')+'</div>'}
+$("gr").innerHTML=l.length?l.map(function(x){return '<div class="p"><div class="pic" data-v="'+x.id+'"><span class="off">'+pct(x)+'% off</span>'+pic(x)+'</div><button class="hrt'+(wish[x.id]?' on':'')+'" data-h="'+x.id+'" aria-label="Save item">'+(wish[x.id]?'♥':'♡')+'</button><div class="pb"><h3>'+x.n+'</h3><small>'+x.c+'</small><div class="pr">'+rs(x.p)+'<s>'+rs(x.m)+'</s></div><button class="add" data-a="'+x.id+'">Add to cart</button></div></div>'}).join(""):'<div class="emp" style="grid-column:1/3">'+(cat=="Saved"?'Nothing saved yet. Tap ♡ on a product.':'No products found. Try a different search.')+'</div>'}
 function updateBar(){var c=calc();$("cn").textContent=c.n;
 var left=FREE-(c.s-c.d);
 $("sp").innerHTML=(c.s==0?'🚚 Free delivery on orders above '+rs(FREE):(left>0?'🚚 Add '+rs(left)+' more for free delivery':'🎉 You’ve got free delivery!'))+'<div class="pg"><i style="width:'+Math.min(100,(c.s-c.d)*100/FREE)+'%"></i></div>'}
 function open_(h){$("pn").innerHTML=h;$("sh").className="o"}
 function close_(){$("sh").className=""}
-function view(id){var x=by(id);open_('<div class="big">'+x.e+'</div><h2>'+x.n+'</h2><div class="pr" style="font-size:20px">'+rs(x.p)+'<s>'+rs(x.m)+'</s> <span style="color:var(--br);font-size:13px">'+pct(x)+'% off</span></div><p class="mt">'+x.d+'</p><button class="wa" style="background:var(--br);color:var(--onbr)" data-a="'+x.id+'" data-close="1">Add to cart</button><button class="gh" data-x="1">Close</button>')}
+function view(id){var x=by(id);open_('<div class="big">'+pic(x)+'</div><h2>'+x.n+'</h2><div class="pr" style="font-size:20px">'+rs(x.p)+'<s>'+rs(x.m)+'</s> <span style="color:var(--br);font-size:13px">'+pct(x)+'% off</span></div><p class="mt">'+x.d+'</p><button class="wa" style="background:var(--br);color:var(--onbr)" data-a="'+x.id+'" data-close="1">Add to cart</button><button class="gh" data-x="1">Close</button>')}
 function cartV(){var c=calc();var keep=$("nm")?{nm:$("nm").value,ph:$("ph").value,ad:$("ad").value}:null;
 if(!c.n){open_('<div class="emp">Your cart is empty. Add something you like.</div><button class="gh" data-x="1">Start shopping</button>');return}
 var h='<h2>Your cart</h2>';
